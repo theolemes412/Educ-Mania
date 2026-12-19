@@ -1,0 +1,1395 @@
+# DESAFIO 2 — PROJETO GAME EDUCATIVO
+## Plataforma de aprendizagem gamificada com múltiplos jogos, fases especiais e progressão individual
+
+Atue como uma equipe sênior de desenvolvimento de jogos, engenharia de software, design UX/UI, gamificação e educação. Desenvolva uma aplicação web completa, funcional, responsiva e visualmente atraente para o projeto **"Desafio 2 – Projeto Game Educativo"**.
+
+O objetivo é criar uma plataforma de jogos educativos na qual jovens e adultos possam aprender, revisar conhecimentos e testar suas habilidades enquanto jogam diferentes modalidades de jogos.
+
+**IMPORTANTE: NÃO CRIE APENAS UM SITE DE QUESTIONÁRIOS COM DIFERENTES APARÊNCIAS.**
+
+A aplicação deverá possuir diversos motores de jogabilidade independentes, com mecânicas inspiradas em jogos clássicos, arcades, RPGs, jogos de memória, quebra-cabeças e plataformas de aprendizagem gamificada.
+
+Cada fase deve apresentar uma experiência de jogo própria. O conteúdo educativo deve estar integrado à jogabilidade, interferindo nas decisões, nos desafios, na progressão, nas recompensas e nas penalidades.
+
+A plataforma deve funcionar como uma combinação de:
+- Duolingo: mapa de aprendizagem, trilhas, unidades, progressão, recompensas e desbloqueios.
+- Jogos arcade clássicos: desafios rápidos, habilidades, reflexos, pontuação e vidas.
+- RPGs: exploração, personagens, diálogos, missões, enigmas e descobertas.
+- Jogos de perguntas: conhecimentos, raciocínio, interpretação e resolução de problemas.
+- Jogos de estratégia e memória: associação, classificação, sequências e reconhecimento de padrões.
+
+O resultado deve ser um jogo educativo completo, e não um protótipo visual.
+
+---
+
+# 1. OBJETIVO, PÚBLICO E ÁREAS DE CONHECIMENTO
+
+A plataforma será destinada a jovens e adultos, com perguntas e desafios de nível intermediário e avançado, inspirados em provas como ENEM, vestibulares e concursos públicos brasileiros.
+
+O jogador deverá poder estudar e jogar sozinho, sem precisar de outros participantes.
+
+Existirão quatro áreas de conhecimento independentes:
+
+1. Tecnologia.
+2. Conhecimentos Gerais.
+3. Matemática.
+4. Saúde e Bem-Estar.
+
+Cada área deverá possuir:
+- Seu próprio mapa de progressão.
+- Suas próprias unidades e fases.
+- Questões específicas.
+- Fases especiais relacionadas ao conteúdo.
+- Pontuação independente.
+- Progresso individual.
+- Recompensas e conquistas.
+- Ranking Top 10 próprio.
+
+O jogador poderá escolher livremente qual área deseja estudar, sem precisar seguir uma ordem obrigatória entre as quatro disciplinas.
+
+A dificuldade das questões deverá ser apropriada para jovens e adultos, evitando perguntas excessivamente infantis ou superficiais.
+
+### Exemplos de conteúdos por área
+
+**Tecnologia**
+- Inteligência artificial.
+- Segurança da informação.
+- LGPD e privacidade.
+- Redes de computadores.
+- Hardware e software.
+- Programação e lógica computacional.
+- Banco de dados.
+- Sistemas operacionais.
+- Computação em nuvem.
+- Internet e infraestrutura digital.
+- Cibersegurança.
+
+**Conhecimentos Gerais**
+- História do Brasil e mundial.
+- Geografia.
+- Atualidades.
+- Política e cidadania.
+- Economia.
+- Sociologia.
+- Filosofia.
+- Cultura.
+- Meio ambiente.
+- Ciência e sociedade.
+
+**Matemática**
+- Operações fundamentais.
+- Porcentagem.
+- Regra de três.
+- Equações.
+- Funções.
+- Geometria.
+- Estatística.
+- Probabilidade.
+- Raciocínio lógico.
+- Matemática financeira.
+- Interpretação de gráficos.
+
+**Saúde e Bem-Estar**
+- Anatomia e fisiologia.
+- Nutrição.
+- Saúde pública.
+- Prevenção de doenças.
+- Saúde mental.
+- Atividade física.
+- Qualidade de vida.
+- Higiene.
+- Primeiros socorros.
+- Sono e hábitos saudáveis.
+
+As questões devem possuir enunciados bem formulados, alternativas plausíveis, respostas corretas verificadas e explicações educativas.
+
+---
+
+# 2. IDENTIDADE VISUAL E INTERFACE
+
+Crie uma interface moderna, divertida, envolvente e profissional.
+
+A inspiração visual principal deve ser a estrutura do Duolingo, mas sem simplesmente copiar sua identidade visual.
+
+Utilize:
+- Interface colorida e agradável.
+- Elementos tridimensionais ou com aparência de profundidade nos botões e recompensas.
+- Ícones ilustrativos.
+- Personagens e mascotes.
+- Animações suaves.
+- Efeitos visuais de recompensa.
+- Barras de progresso.
+- Estrelas, troféus, moedas e baús.
+- Cenários e mapas ilustrados.
+- Cards e elementos interativos.
+
+A interface deve ter boa legibilidade e não pode ser excessivamente poluída.
+
+Os jogos arcade poderão utilizar identidades visuais próprias, inclusive pixel art, neon, retrô, 8-bit e 16-bit.
+
+### Telas principais
+
+Desenvolva:
+
+1. Tela de apresentação.
+2. Cadastro e login.
+3. Página inicial do jogador.
+4. Seleção das quatro áreas.
+5. Mapa de progressão de cada área.
+6. Tela de informações da unidade.
+7. Tela de cada jogo.
+8. Tela de resultados.
+9. Tela de recompensas.
+10. Perfil do jogador.
+11. Conquistas.
+12. Ranking.
+13. Histórico de partidas.
+14. Configurações.
+
+A navegação deve ser simples e intuitiva.
+
+---
+
+# 3. SISTEMA DE PROGRESSÃO — MAPA DE FASES
+
+Esta é uma das funcionalidades mais importantes.
+
+Implemente um sistema de progressão inspirado no mapa de aprendizagem do Duolingo.
+
+Após selecionar uma área de conhecimento, o jogador deverá visualizar um mapa vertical ou sinuoso, com diversos pontos conectados que representam fases.
+
+O mapa deve apresentar uma jornada visual, e não uma simples lista de atividades.
+
+### Elementos do mapa
+
+- Nós circulares representando fases.
+- Caminhos conectando os nós.
+- Fases concluídas.
+- Fases disponíveis.
+- Fases bloqueadas.
+- Fases especiais.
+- Baús de recompensas.
+- Personagens e elementos decorativos.
+- Unidades e capítulos.
+- Indicadores de estrelas.
+- Progresso da unidade.
+- Identificação da próxima fase disponível.
+
+Os nós devem alternar de posição, criando um caminho visual interessante, semelhante ao mapa de uma aventura.
+
+### Estados das fases
+
+**Concluída:** apresenta uma aparência visual de sucesso, com estrelas e pontuação conquistada.
+
+**Disponível:** pode ser iniciada pelo jogador.
+
+**Bloqueada:** aparece visualmente desativada até que os requisitos sejam cumpridos.
+
+**Especial:** possui aparência diferente, indicando que contém uma modalidade de jogo especial.
+
+**Recompensa:** representa um baú ou prêmio desbloqueável.
+
+### Organização das unidades
+
+Cada área deverá possuir diversas unidades temáticas.
+
+Exemplo para Matemática:
+
+- Unidade 1: Fundamentos matemáticos.
+- Unidade 2: Operações e raciocínio lógico.
+- Unidade 3: Porcentagem e proporções.
+- Unidade 4: Álgebra.
+- Unidade 5: Geometria.
+- Unidade 6: Estatística e probabilidade.
+- Unidade 7: Matemática financeira.
+- Unidade 8: Desafios avançados.
+
+As outras áreas também deverão possuir unidades equivalentes, organizadas pedagogicamente.
+
+Cada unidade deverá apresentar diferentes modalidades de jogos.
+
+Não utilize sempre o mesmo jogo em todas as fases.
+
+### Alternância de jogabilidade
+
+A trilha deverá combinar:
+
+- Fases normais.
+- Fases de memória.
+- Fases de associação.
+- Fases de raciocínio.
+- Fases de velocidade.
+- Fases de classificação.
+- Fases de exploração.
+- Fases arcade.
+- Fases especiais.
+- Fases de revisão.
+- Fases de chefes ou desafios finais.
+
+A ordem deverá ser planejada para que o jogador tenha experiências diferentes durante sua jornada.
+
+Uma fase de múltipla escolha pode ser seguida por um jogo de memória, depois um desafio de palavras, uma fase arcade e um RPG de investigação.
+
+A diversidade é essencial.
+
+---
+
+# 4. BIBLIOTECA DE MODALIDADES DE JOGOS NORMAIS
+
+Implemente os modelos abaixo como modalidades reais e funcionais.
+
+Cada modalidade deve possuir seu próprio funcionamento, controles, objetivos, feedback e condições de vitória.
+
+As modalidades devem ser adaptadas ao conteúdo educativo das quatro áreas.
+
+## 4.1. Anagrama
+
+O jogador recebe letras embaralhadas e precisa reorganizá-las para formar a palavra correta.
+
+Exemplos:
+- Termos científicos.
+- Conceitos históricos.
+- Vocabulário tecnológico.
+- Conceitos matemáticos.
+
+Permitir arrastar letras ou selecionar sua posição.
+
+## 4.2. Roleta aleatória
+
+Uma roleta visual gira e seleciona aleatoriamente uma pergunta, conceito, categoria ou desafio.
+
+Após parar, o jogador precisa resolver o desafio sorteado.
+
+A roleta deverá possuir animação realista de giro e resultado aleatório.
+
+## 4.3. Abra a caixa
+
+O jogador escolhe caixas fechadas.
+
+Cada caixa contém uma pergunta, conceito, desafio ou recompensa.
+
+Ao abrir, o conteúdo é revelado e o jogador precisa responder corretamente.
+
+Algumas caixas podem conter bônus ou desafios adicionais.
+
+## 4.4. Desembaralhe
+
+Palavras ou frases aparecem fora de ordem.
+
+O jogador precisa organizá-las corretamente para formar uma sentença ou conceito.
+
+Permitir interação por arrastar e soltar.
+
+## 4.5. Questionário
+
+Modelo clássico de perguntas de múltipla escolha.
+
+Apresentar enunciado, quatro alternativas, indicação de progresso, feedback e explicação após a resposta.
+
+## 4.6. Classificação em grupos
+
+O jogador recebe elementos que precisam ser distribuídos entre categorias.
+
+Exemplo:
+- Hardware e software.
+- Vertebrados e invertebrados.
+- Fontes renováveis e não renováveis.
+
+Permitir arrastar itens para os grupos corretos.
+
+## 4.7. Associação
+
+O jogador precisa relacionar conceitos, palavras, imagens e definições.
+
+Exemplo: associar um conceito científico à sua explicação.
+
+## 4.8. Flashcards
+
+Cartões com perguntas ou conceitos na frente e respostas no verso.
+
+O jogador revela a resposta e indica se sabia ou não o conteúdo.
+
+Utilizar esse desempenho para calcular sua pontuação e identificar conteúdos que precisam de revisão.
+
+## 4.9. Cartas aleatórias
+
+O jogador retira cartas de um baralho virtual.
+
+Cada carta apresenta uma pergunta, situação ou desafio.
+
+A seleção deve ser aleatória.
+
+## 4.10. Complete a frase
+
+O jogador recebe frases incompletas e precisa selecionar ou inserir as palavras que faltam.
+
+## 4.11. Game Show de TV
+
+Transformar o questionário em um programa de televisão.
+
+Apresentar:
+- Cenário de competição.
+- Perguntas.
+- Alternativas.
+- Cronômetro.
+- Pontuação.
+- Rodadas.
+- Bônus.
+- Efeitos de acerto e erro.
+- Animações de vitória.
+
+Criar uma experiência inspirada em programas de perguntas e respostas.
+
+## 4.12. Encontre a combinação
+
+O jogador deve selecionar elementos correspondentes para formar combinações corretas.
+
+Cada combinação válida desaparece ou é marcada como concluída.
+
+## 4.13. Combine os pares
+
+Apresentar cartas viradas para baixo.
+
+O jogador revela duas cartas por tentativa e precisa encontrar pares correspondentes.
+
+Utilizar conceitos, imagens, fórmulas e definições.
+
+## 4.14. Jogo da força
+
+Versão educativa da forca.
+
+O jogador tenta descobrir uma palavra antes que suas tentativas acabem.
+
+Apresentar dicas progressivas relacionadas ao tema.
+
+## 4.15. Digite a resposta
+
+O jogador recebe uma pergunta e precisa digitar a resposta correta.
+
+Permitir respostas textuais, numéricas e expressões matemáticas.
+
+Implementar tolerância a diferenças irrelevantes de acentuação e espaços quando apropriado, sem aceitar respostas semanticamente erradas.
+
+## 4.16. Caça-palavras
+
+Criar uma grade de letras com palavras escondidas.
+
+O jogador precisa encontrar os termos relacionados ao tema.
+
+Permitir seleção com mouse, toque e teclado.
+
+## 4.17. Perseguição em labirinto
+
+Criar um pequeno labirinto no qual o jogador controla um personagem.
+
+Ele deve alcançar a região correta, evitando obstáculos e inimigos.
+
+A resposta correta direciona o caminho ou libera a passagem.
+
+## 4.18. Palavras cruzadas
+
+Criar um tabuleiro de palavras cruzadas com dicas e definições.
+
+O jogador deve preencher corretamente os espaços.
+
+## 4.19. Vire as peças
+
+Apresentar uma matriz de peças com informações em ambos os lados.
+
+O jogador vira as peças para descobrir informações, resolver combinações e completar objetivos.
+
+## 4.20. Verdadeiro ou falso
+
+Apresentar afirmações sobre o conteúdo estudado.
+
+O jogador deve identificar se são verdadeiras ou falsas.
+
+Incluir cronômetro e sequência de acertos.
+
+## 4.21. Imagem com legenda
+
+Apresentar uma imagem com espaços ou marcadores.
+
+O jogador deve arrastar as legendas e informações para suas posições corretas.
+
+## 4.22. Soletrando
+
+O jogador recebe uma palavra por áudio, texto ou imagem e precisa escrevê-la corretamente.
+
+Utilizar termos relevantes para o conteúdo educativo.
+
+## 4.23. Estoura balões
+
+Balões aparecem na tela contendo palavras ou conceitos.
+
+O jogador deve estourar os balões que correspondem à resposta correta, evitando os incorretos.
+
+A velocidade e a quantidade de balões aumentam conforme o desempenho.
+
+## 4.24. Ordem de classificação
+
+O jogador recebe elementos que devem ser organizados em uma sequência correta.
+
+Exemplos:
+- Ordem cronológica.
+- Etapas de um processo.
+- Sequências matemáticas.
+- Hierarquias.
+- Ciclos biológicos.
+
+## 4.25. Avião
+
+Criar um jogo em que o jogador controla uma aeronave e precisa selecionar ou atravessar os caminhos correspondentes às respostas corretas.
+
+Utilizar obstáculos, alternativas e movimentação contínua.
+
+## 4.26. Questionário com imagens
+
+Apresentar imagens parcialmente ocultas ou reveladas gradualmente.
+
+O jogador precisa identificar o elemento e responder à pergunta.
+
+## 4.27. Frutas voadoras
+
+Frutas e outros objetos atravessam a tela.
+
+O jogador deve tocar ou clicar na resposta correta enquanto os elementos se movimentam.
+
+Respostas incorretas devem gerar penalidades.
+
+## 4.28. Questionário ganhe ou perca
+
+Cada pergunta possui um valor de pontos.
+
+O jogador escolhe sua resposta e pode ganhar ou perder determinada quantidade de pontos conforme o resultado.
+
+Criar uma dinâmica de risco e recompensa.
+
+## 4.29. Acerte as toupeiras
+
+Toupeiras aparecem em diferentes buracos.
+
+Cada uma apresenta uma palavra, número, conceito ou símbolo.
+
+O jogador deve acertar somente as toupeiras que apresentam a resposta correta.
+
+## 4.30. Par ou sem par
+
+Apresentar duas cartas ou elementos.
+
+O jogador deve decidir se pertencem à mesma categoria, representam conceitos equivalentes ou possuem relação entre si.
+
+## 4.31. Assista e memorize
+
+Apresentar uma sequência de elementos durante determinado período.
+
+Depois, esconder os elementos e solicitar que o jogador identifique a sequência ou responda perguntas sobre o que observou.
+
+## 4.32. Gerador matemático
+
+Criar exercícios matemáticos aleatórios.
+
+Permitir operações, equações, porcentagens, frações, problemas e raciocínio lógico.
+
+A dificuldade deverá aumentar progressivamente.
+
+## 4.33. Classificação rápida
+
+Elementos aparecem rapidamente na tela e precisam ser arrastados para suas categorias corretas.
+
+Implementar cronômetro, pontuação por velocidade e penalidades.
+
+## 4.34. Palavras magnéticas
+
+O jogador recebe palavras ou letras em blocos separados.
+
+Deve organizá-los para formar frases, definições ou conceitos corretos.
+
+Permitir arrastar e soltar.
+
+### Regras gerais para as modalidades normais
+
+- Cada jogo deve funcionar de verdade.
+- Não substituir as modalidades por questionários convencionais.
+- As perguntas devem ser selecionadas de acordo com a área e a unidade atual.
+- Variar questões para evitar repetição excessiva.
+- Cada modalidade deve ter começo, desenvolvimento e conclusão.
+- Apresentar instruções antes de iniciar jogos que possuam controles específicos.
+- Permitir reiniciar quando apropriado.
+- Calcular pontuação de maneira consistente.
+- Registrar resultados no perfil do jogador.
+
+---
+
+# 5. FASES ESPECIAIS — RETRO ARCADE E JOGOS CLÁSSICOS
+
+As fases especiais são uma característica central da plataforma.
+
+Elas devem aparecer intercaladas entre os níveis normais da trilha, funcionando como eventos especiais, desafios intermediários e mudanças de ritmo.
+
+Devem possuir identidade visual própria e mecânicas inspiradas em jogos antigos.
+
+**Não transforme essas fases em simples perguntas com animações.**
+
+O jogador deve realmente jogar os minijogos, e as perguntas devem interferir diretamente na jogabilidade.
+
+## 5.1. SPACE INVADERS EDU — Combate matemático e educativo
+
+Inspirado em Space Invaders e Galaga.
+
+Criar um jogo arcade espacial em que o jogador controla uma nave na parte inferior da tela.
+
+Inimigos aparecem na parte superior e se movimentam pelo cenário.
+
+Cada inimigo apresenta uma operação matemática ou uma pergunta.
+
+Exemplos:
+- 10 + 2 = ?
+- 9 + 7 = ?
+- 4 - 1 = ?
+- Perguntas de conhecimentos gerais.
+- Conceitos de tecnologia.
+
+O jogador precisa identificar a resposta correta e disparar contra o inimigo correspondente.
+
+### Mecânicas
+
+- Nave controlável.
+- Movimento horizontal.
+- Disparos.
+- Inimigos animados.
+- Perguntas nos inimigos.
+- Respostas corretas e incorretas.
+- Vidas.
+- Pontuação.
+- Combos.
+- Progressão de dificuldade.
+
+Acertar destrói o inimigo e concede pontos.
+
+Errar pode consumir energia, gerar penalidades ou deixar inimigos avançarem.
+
+Inimigos que chegam à base causam dano.
+
+A velocidade e a quantidade de inimigos aumentam progressivamente.
+
+A interface deve apresentar pontuação, combo, nível e vidas.
+
+## 5.2. PAC-MANIA EDU — Labirinto do conhecimento
+
+Inspirado no Pac-Man clássico.
+
+Criar um labirinto com personagem controlável, corredores, pontos colecionáveis e fantasmas.
+
+O jogador precisa explorar o labirinto enquanto coleta elementos educativos.
+
+### Elementos do cenário
+
+- Esferas comuns.
+- Frutas.
+- Esferas especiais de poder.
+- Fantasmas.
+- Corredores.
+- Paredes.
+- Saídas.
+- Elementos secretos.
+
+Cada elemento coletado pode gerar uma pergunta relacionada à área estudada.
+
+### Sistema de pontuação
+
+- Coletar elementos comuns gera pontos.
+- Acertar perguntas multiplica os pontos.
+- Errar anula o bônus obtido naquela interação.
+- Erros consecutivos podem gerar perda de pontos.
+- Esferas especiais permitem perseguir e capturar fantasmas.
+- Capturar fantasmas apresenta desafios adicionais ou perguntas bônus.
+
+O jogador precisa equilibrar exploração, velocidade e conhecimento.
+
+Não basta responder perguntas: deve existir uma verdadeira jogabilidade de labirinto.
+
+## 5.3. LA RATA ALADA — Terminal de investigação e hacking
+
+Inspirado em jogos de investigação digital, aventuras de terminal e interfaces de computadores antigos.
+
+Criar uma fase com aparência de computador vintage.
+
+A tela principal deverá apresentar um terminal preto com texto verde, tipografia monoespaçada e efeitos de digitação.
+
+O jogador deverá investigar um sistema fictício e descobrir informações secretas.
+
+### Mecânicas
+
+- Terminal interativo.
+- Comandos fictícios.
+- Mensagens de sistema.
+- Arquivos bloqueados.
+- Senhas.
+- Pistas.
+- Perguntas.
+- Enigmas.
+- Sequências de investigação.
+
+O jogador recebe perguntas e precisa respondê-las corretamente para avançar.
+
+Exemplo:
+
+SYSTEM: ACCESS DENIED.
+
+SYSTEM: THREE CORRECT ANSWERS REQUIRED.
+
+SYSTEM: WHAT DOES THE ACRONYM LGPD MEAN?
+
+O jogador digita ou seleciona a resposta.
+
+Acertos liberam novos arquivos, informações e comandos.
+
+Erros podem gerar mensagens de alerta, bloqueios temporários e redução da pontuação.
+
+Criar uma narrativa progressiva, com revelações, mensagens ocultas e uma missão final.
+
+A conclusão ocorre quando o jogador consegue acessar o arquivo ou sistema protegido.
+
+A aparência deve lembrar jogos de terminal dos anos 80 e 90.
+
+## 5.4. TETRIS QUIZ — Tetris educativo
+
+Inspirado no Tetris clássico.
+
+Criar uma implementação jogável de Tetris, com peças geométricas que caem continuamente.
+
+O jogador precisa movimentar, girar e encaixar as peças para completar linhas.
+
+### Mecânicas educativas
+
+**Perguntas de progressão:**
+
+A cada quantidade configurável de peças posicionadas, surge uma pergunta obrigatória.
+
+O jogador precisa acertar para continuar normalmente.
+
+Respostas incorretas geram penalidades.
+
+**Perguntas multiplicadoras:**
+
+Quando uma linha estiver prestes a ser eliminada, apresentar uma pergunta especial relacionada ao tema.
+
+- Acertar: libera a eliminação da linha e multiplica a pontuação.
+- Errar: perde o bônus e recebe uma penalidade.
+- Acertos consecutivos: aumentam o multiplicador.
+
+### Dificuldade adaptativa
+
+Erros acumulados devem:
+- Acelerar a queda das peças.
+- Aumentar a pressão da partida.
+- Tornar os desafios mais difíceis.
+- Introduzir configurações de peças mais complexas ou condições adicionais de encaixe, quando aplicável.
+
+Acertos consecutivos podem estabilizar a velocidade e gerar recompensas.
+
+O Tetris deve permanecer jogável e possuir todas as mecânicas essenciais do jogo clássico.
+
+## 5.5. MYSTERY QUEST — RPG educativo de investigação
+
+Inspirado em RPGs clássicos 2D com perspectiva top-down, como jogos de aventura e exploração em pixel art.
+
+Criar um pequeno mundo explorável com:
+- Personagem controlável.
+- Casas.
+- Caminhos.
+- Pontes.
+- Florestas.
+- NPCs.
+- Placas.
+- Livros.
+- Documentos.
+- Objetos interativos.
+- Portas.
+- Baús.
+- Passagens secretas.
+
+O jogador recebe uma missão e precisa solucionar um mistério relacionado à área de conhecimento selecionada.
+
+### Exploração
+
+Permitir movimentação livre pelo mapa.
+
+O jogador pode conversar com pessoas, investigar objetos, ler placas e descobrir pistas.
+
+### Diálogos e perguntas
+
+Os NPCs apresentam conversas e desafios.
+
+Exemplo:
+
+BIBLIOTECÁRIO:
+"O livro que você procura está escondido onde o conhecimento encontra a água. Mas primeiro, preciso saber se você conhece a história desta região."
+
+Em seguida, apresentar uma pergunta.
+
+Quando o jogador acerta, recebe uma pista sobre o próximo passo.
+
+Quando erra, pode tentar novamente, mas perde parte da pontuação potencial daquela pergunta.
+
+### Progressão da aventura
+
+A jornada deve ser composta por objetivos interligados.
+
+Exemplo:
+
+1. Encontrar um personagem.
+2. Responder sua pergunta.
+3. Receber uma pista.
+4. Investigar uma ponte.
+5. Encontrar um objeto.
+6. Descobrir a localização de uma casa.
+7. Resolver o enigma da porta.
+8. Abrir um baú.
+9. Desbloquear a próxima fase.
+
+### Sistema de pontuação
+
+A primeira tentativa deve conceder a pontuação máxima.
+
+Cada tentativa incorreta reduz a pontuação potencial.
+
+Exemplo:
+
+- Primeira tentativa: 100 pontos.
+- Segunda tentativa: 70 pontos.
+- Terceira tentativa: 40 pontos.
+- Quarta tentativa: 20 pontos.
+- Quinta tentativa: 10 pontos.
+
+A pista é concedida após a resposta correta.
+
+### Cenários temáticos
+
+Adaptar os mapas ao conteúdo:
+
+- História: vila antiga, castelo, museu.
+- Tecnologia: cidade futurista, laboratório, centro de pesquisa.
+- Matemática: templo de enigmas, construções e mecanismos.
+- Saúde: centro de pesquisa, hospital, vila e laboratório.
+
+A fase deve funcionar como uma pequena aventura completa, e não como um questionário linear.
+
+O final poderá envolver a abertura de um baú, uma porta ou uma passagem que inicia a próxima modalidade de jogo.
+
+---
+
+# 6. OUTRAS FASES ESPECIAIS INSPIRADAS EM JOGOS CLÁSSICOS
+
+Além dos cinco modelos principais, implemente outros minijogos especiais para aumentar a diversidade.
+
+## 6.1. Simon EDU — Memória de sequências
+
+Inspirado no Genius/Simon.
+
+O jogo apresenta uma sequência de cores, sons ou símbolos.
+
+O jogador precisa memorizar e repetir a sequência.
+
+As sequências devem estar associadas a conceitos, fórmulas, etapas ou informações educativas.
+
+A cada rodada, a sequência aumenta.
+
+## 6.2. ARKANOID EDU — Quebra-blocos
+
+Inspirado em Arkanoid e Breakout.
+
+O jogador controla uma plataforma que rebate uma bola.
+
+A bola destrói blocos que contêm termos, números, conceitos ou informações.
+
+O objetivo é destruir os blocos corretos e liberar a pergunta final.
+
+## 6.3. CORRIDA DO CONHECIMENTO
+
+Inspirado em jogos de corrida arcade.
+
+O jogador controla um veículo e precisa escolher o caminho correto entre alternativas que aparecem na pista.
+
+Respostas erradas geram obstáculos, reduzem a velocidade ou fazem perder posições.
+
+## 6.4. PLATAFORMA DO SABER
+
+Inspirado em jogos de plataforma 2D.
+
+O jogador controla um personagem que precisa pular obstáculos, alcançar plataformas e coletar itens.
+
+Perguntas e desafios determinam quais plataformas são liberadas e quais caminhos podem ser utilizados.
+
+## 6.5. MINA DO CONHECIMENTO
+
+Inspirado em jogos de exploração e mineração.
+
+O jogador explora uma mina, coleta recursos e resolve perguntas para desbloquear novas áreas.
+
+Respostas corretas liberam caminhos e recompensas.
+
+Respostas incorretas podem consumir energia ou ferramentas.
+
+## 6.6. BOSS BATTLE — Chefe do conhecimento
+
+Uma batalha final em que o jogador enfrenta um inimigo com diferentes etapas de resistência.
+
+Cada acerto causa dano ao chefe.
+
+Cada erro pode causar dano ao jogador.
+
+O chefe apresenta perguntas progressivamente mais difíceis.
+
+A vitória desbloqueia recompensas especiais e encerra a unidade.
+
+### Distribuição das fases especiais
+
+As fases especiais devem aparecer em intervalos variados da trilha.
+
+Não coloque todos os minijogos especiais apenas no final.
+
+Uma unidade pode conter:
+
+- Fases normais.
+- Uma fase de memória.
+- Fases normais.
+- Um Space Invaders.
+- Fases de associação.
+- Um Mystery Quest.
+- Uma fase de revisão.
+- Um Tetris Quiz.
+- Um Boss Battle.
+
+A sequência deverá ser variada e equilibrada.
+
+As fases especiais devem ser parte integrante da progressão, não apenas atividades opcionais isoladas.
+
+---
+
+# 7. SISTEMA DE DIFICULDADE
+
+Cada modalidade deve possuir três níveis de dificuldade.
+
+A dificuldade deve modificar efetivamente a jogabilidade, não apenas trocar as perguntas.
+
+## FÁCIL — MODO APRENDIZADO
+
+- Mais tempo para responder.
+- Dicas disponíveis.
+- Alternativas mais claras.
+- Menor quantidade de obstáculos.
+- Menor velocidade nos jogos arcade.
+- Mais tentativas.
+- Penalidades reduzidas.
+- Explicações educativas completas.
+
+## MÉDIO — MODO DESAFIO
+
+- Cronômetros mais exigentes.
+- Questões mais complexas.
+- Menos dicas.
+- Combos por acertos consecutivos.
+- Mais obstáculos.
+- Inimigos mais rápidos.
+- Maior exigência de precisão.
+- Penalidades moderadas.
+
+## DIFÍCIL — MODO ESPECIALISTA
+
+- Questões inspiradas em concursos e provas avançadas.
+- Menor tempo de resposta.
+- Poucas ou nenhuma dica.
+- Vidas limitadas.
+- Mais obstáculos e desafios simultâneos.
+- Maior velocidade.
+- Penalidades maiores.
+- Pontuação significativamente superior.
+
+O jogador deve poder escolher a dificuldade antes de iniciar uma unidade ou fase, respeitando os desbloqueios estabelecidos.
+
+A dificuldade escolhida deve ser registrada junto ao resultado.
+
+---
+
+# 8. SISTEMA DE PONTUAÇÃO, COMBOS E RECOMPENSAS
+
+Criar um sistema unificado de pontuação para todas as modalidades.
+
+Cada jogo possui regras próprias, mas todos devem contribuir para a pontuação da área correspondente.
+
+### Pontuação
+
+Considerar:
+- Respostas corretas.
+- Tempo de resposta.
+- Tentativas utilizadas.
+- Combos.
+- Dificuldade.
+- Objetivos concluídos.
+- Itens encontrados.
+- Desempenho nos minijogos.
+- Desafios especiais.
+
+### Multiplicadores
+
+Criar multiplicadores por sequência de acertos.
+
+Exemplo:
+
+- Combo x2.
+- Combo x3.
+- Combo x4.
+- Combo x5.
+
+Os multiplicadores devem ser aplicados de maneira equilibrada.
+
+### Penalidades
+
+- Respostas incorretas.
+- Tempo esgotado.
+- Perda de vidas.
+- Erros consecutivos.
+- Falhas nos objetivos especiais.
+
+O sistema não deve permitir que o jogador obtenha pontuação ilimitada por repetir a mesma fase.
+
+### Estrelas
+
+Cada fase deverá conceder até três estrelas conforme o desempenho.
+
+Exemplo:
+
+- 1 estrela: conclusão.
+- 2 estrelas: bom desempenho.
+- 3 estrelas: desempenho excelente.
+
+### Moedas e recompensas
+
+Criar uma moeda virtual para recompensar o jogador.
+
+As moedas poderão ser utilizadas para:
+- Desbloquear elementos cosméticos.
+- Adquirir acessórios para o avatar.
+- Personalizar personagens.
+- Desbloquear efeitos visuais.
+- Adquirir itens decorativos.
+
+Não permitir que moedas substituam o conhecimento necessário para avançar.
+
+### Baús
+
+Distribuir baús ao longo da trilha.
+
+Podem conter:
+- Moedas.
+- Medalhas.
+- Conquistas.
+- Itens cosméticos.
+- Recompensas de progresso.
+
+---
+
+# 9. PERFIL, LOGIN E PROGRESSO INDIVIDUAL
+
+A plataforma deverá possuir autenticação de usuários.
+
+Implementar:
+
+- Cadastro.
+- Login.
+- Logout.
+- Recuperação de senha.
+- Perfil do jogador.
+- Nome de usuário.
+- Avatar personalizável.
+- Histórico de partidas.
+- Pontuação acumulada.
+- Pontuação por área.
+- Fases concluídas.
+- Estrelas conquistadas.
+- Conquistas.
+- Recompensas.
+- Unidades desbloqueadas.
+
+Cada pessoa deverá conseguir jogar sozinha e ter seus dados salvos individualmente.
+
+Ao retornar à plataforma, deverá continuar de onde parou.
+
+O progresso precisa ser preservado mesmo que o navegador seja fechado ou o jogador utilize outro dispositivo.
+
+Não exigir participação de outras pessoas para iniciar qualquer modalidade.
+
+---
+
+# 10. RANKING — TOP 10 POR ÁREA
+
+Criar uma página de classificação com quatro abas:
+
+1. Tecnologia.
+2. Conhecimentos Gerais.
+3. Matemática.
+4. Saúde e Bem-Estar.
+
+Cada aba deverá possuir seu próprio Top 10.
+
+Não misturar a pontuação das disciplinas.
+
+O ranking deve apresentar:
+
+- Posição.
+- Avatar.
+- Nome do jogador.
+- Pontuação.
+- Nível ou unidade alcançada.
+- Data da melhor pontuação.
+
+Destacar visualmente os três primeiros colocados.
+
+### Regras do ranking
+
+- A pontuação de cada área deve ser independente.
+- Utilizar a melhor pontuação válida de cada usuário naquela área.
+- Evitar duplicação de jogadores.
+- Atualizar a classificação após novos resultados válidos.
+- O jogador deve poder consultar sua própria posição.
+- Exibir estado vazio quando ainda não houver participantes suficientes.
+
+**IMPORTANTE:** implementar ranking verdadeiramente compartilhado entre usuários por meio de banco de dados remoto.
+
+Não apresentar como global uma classificação que utiliza apenas dados do navegador.
+
+---
+
+# 11. BANCO DE QUESTÕES E SISTEMA DE CONTEÚDO
+
+Criar um banco de questões amplo, organizado e expansível.
+
+Não utilizar apenas perguntas de demonstração.
+
+A plataforma deve possuir uma quantidade inicial significativa de questões originais para as quatro áreas, contemplando os três níveis de dificuldade.
+
+Como meta inicial, disponibilizar pelo menos 100 questões por área, distribuídas entre os conteúdos e dificuldades.
+
+As perguntas deverão possuir:
+
+- Identificador único.
+- Área.
+- Unidade.
+- Subtópico.
+- Dificuldade.
+- Enunciado.
+- Alternativas, quando aplicável.
+- Resposta correta.
+- Dica.
+- Explicação.
+- Pontuação.
+- Modalidade compatível.
+- Informações complementares quando necessárias.
+
+Exemplo de estrutura:
+
+{
+  "id": "tec-001",
+  "area": "tecnologia",
+  "unidade": "seguranca-informacao",
+  "subtopico": "lgpd",
+  "nivel": "medio",
+  "tipo_etapa": "normal",
+  "modalidade": "questionario",
+  "enunciado": "Qual é o principal objetivo da LGPD?",
+  "alternativas": [
+    "Regular a proteção de dados pessoais",
+    "Controlar exclusivamente redes sociais",
+    "Substituir sistemas operacionais",
+    "Regular somente transações bancárias"
+  ],
+  "correta": 0,
+  "dica": "Está relacionada à privacidade e aos dados pessoais.",
+  "pontos": 100,
+  "explicacao": "A LGPD estabelece regras para o tratamento de dados pessoais."
+}
+
+O banco deverá permitir associação de questões a diferentes modalidades.
+
+Por exemplo, uma questão pode ser utilizada em um questionário, no Space Invaders ou em um desafio de terminal, desde que sua apresentação seja adaptada ao formato.
+
+### Qualidade do conteúdo
+
+- Não criar respostas ambíguas.
+- Não repetir excessivamente perguntas.
+- Verificar a coerência das alternativas.
+- Utilizar português brasileiro.
+- Apresentar explicações educativas.
+- Evitar informações desatualizadas.
+- Priorizar conteúdos relevantes para ENEM e concursos.
+- Distribuir adequadamente os assuntos.
+
+---
+
+# 12. SISTEMA DE REVISÃO E APRENDIZAGEM
+
+Além da progressão normal, implementar um sistema de revisão.
+
+O jogador poderá acessar questões de fases anteriores.
+
+Criar uma área de revisão que identifique:
+- Perguntas respondidas incorretamente.
+- Temas com baixo desempenho.
+- Conceitos que precisam ser reforçados.
+- Conteúdos dominados.
+- Evolução de desempenho.
+
+Utilizar os erros anteriores para selecionar novos desafios de revisão.
+
+A plataforma deve incentivar a aprendizagem, e não apenas a memorização de respostas.
+
+Após cada fase, apresentar explicações sobre as respostas e informações adicionais quando pertinente.
+
+---
+
+# 13. CONTROLES E RESPONSIVIDADE
+
+A aplicação deve funcionar em computadores, tablets e celulares.
+
+### Computador
+
+Suportar:
+- Teclado.
+- Mouse.
+- Arrastar e soltar.
+- Setas direcionais.
+- WASD.
+- Enter.
+- Espaço.
+- Esc.
+- Teclas numéricas.
+
+### Celular
+
+Suportar:
+- Toque.
+- Arrastar e soltar.
+- Gestos.
+- Controles direcionais na tela.
+- Botões de ação.
+- Controles adaptados aos minijogos.
+
+Nos jogos arcade, criar controles virtuais apropriados.
+
+Exemplos:
+
+- Space Invaders: direcional e botão de disparo.
+- Pac-Man: direcional virtual.
+- Tetris: esquerda, direita, girar e acelerar.
+- RPG: direcional e botão de interação.
+- Arkanoid: controle por toque ou movimento horizontal.
+- Simon: seleção dos elementos da sequência.
+
+Os controles devem ser responsivos e não podem ficar escondidos por elementos da interface.
+
+---
+
+# 14. ÁUDIO, ANIMAÇÕES E EFEITOS
+
+Adicionar efeitos sonoros e animações para aumentar a imersão.
+
+Implementar:
+- Sons de acerto.
+- Sons de erro.
+- Sons de recompensa.
+- Efeitos de abertura de baús.
+- Sons de interface.
+- Música de fundo opcional.
+- Efeitos de vitória e derrota.
+- Animações de transição.
+- Efeitos de pontuação.
+- Animações de personagens.
+
+Cada fase especial poderá possuir sua própria identidade sonora.
+
+Adicionar controles para ativar ou desativar música e efeitos.
+
+Não utilizar efeitos excessivamente longos ou que prejudiquem a experiência.
+
+---
+
+# 15. BACKEND, AUTENTICAÇÃO E PERSISTÊNCIA
+
+A aplicação precisa possuir persistência real.
+
+Utilizar uma solução adequada para autenticação e banco de dados remoto, como Firebase ou Supabase, ou outra arquitetura equivalente.
+
+A solução deverá permitir:
+
+- Cadastro e autenticação.
+- Armazenamento de perfis.
+- Salvamento de progresso.
+- Registro de pontuação.
+- Salvamento de conquistas.
+- Recuperação de progresso.
+- Ranking global compartilhado.
+- Sincronização entre dispositivos.
+
+Implementar regras de segurança para impedir que um usuário altere diretamente a pontuação de outro.
+
+A pontuação deve ser validada no servidor sempre que possível.
+
+Não armazenar senhas em texto puro.
+
+Utilizar os mecanismos seguros de autenticação da plataforma escolhida.
+
+### Modo de demonstração
+
+Caso não existam credenciais ou configuração de backend, a aplicação deverá oferecer um modo local de demonstração.
+
+Nesse modo:
+- O usuário poderá testar os jogos.
+- O progresso poderá ser salvo localmente.
+- O histórico poderá ser consultado.
+- O ranking deverá ser identificado claramente como local ou demonstrativo.
+
+Não simular um ranking global quando o serviço remoto não estiver conectado.
+
+A aplicação deverá apresentar instruções claras para configurar o backend.
+
+---
+
+# 16. ARQUITETURA DOS MOTORES DE JOGO
+
+Desenvolver a aplicação de maneira modular.
+
+Cada modalidade deve possuir um motor de jogabilidade próprio.
+
+Os motores devem ser independentes da interface principal.
+
+Criar um sistema central que consiga:
+
+- Identificar a modalidade da fase.
+- Carregar o motor correspondente.
+- Carregar o conteúdo educativo.
+- Aplicar a dificuldade selecionada.
+- Gerenciar tempo e pontuação.
+- Gerenciar vidas e penalidades.
+- Registrar o resultado.
+- Liberar a próxima fase.
+
+As modalidades devem compartilhar um sistema padronizado de resultados, mas manter suas próprias regras internas.
+
+Evitar utilizar um único componente de questionário para simular todos os jogos.
+
+Utilizar tecnologias adequadas, como HTML5, CSS, JavaScript e Canvas quando necessário.
+
+Os jogos precisam funcionar diretamente no navegador.
+
+---
+
+# 17. FLUXO COMPLETO DE UTILIZAÇÃO
+
+A experiência principal deverá seguir este fluxo:
+
+1. O usuário acessa a plataforma.
+2. Realiza cadastro ou login.
+3. Acessa sua página inicial.
+4. Visualiza as quatro áreas de conhecimento.
+5. Escolhe a área que deseja estudar.
+6. Entra no mapa de progressão daquela área.
+7. Visualiza as unidades e fases disponíveis.
+8. Seleciona uma fase.
+9. Escolhe a dificuldade, quando aplicável.
+10. Visualiza as instruções do jogo.
+11. Inicia a partida.
+12. Joga utilizando as mecânicas específicas daquela modalidade.
+13. Responde às perguntas e cumpre os objetivos.
+14. Recebe pontuação, estrelas e recompensas.
+15. Visualiza a explicação educativa.
+16. Tem seu progresso salvo.
+17. Desbloqueia a próxima fase quando cumprir os requisitos.
+18. Continua sua jornada.
+19. Consulta seu desempenho e o ranking da área.
+
+O jogador deverá poder interromper uma sessão quando apropriado e retornar posteriormente, sem perder o progresso já registrado.
+
+---
+
+# 18. REQUISITOS DE FUNCIONAMENTO E QUALIDADE
+
+A aplicação deverá ser entregue completa.
+
+Não utilizar botões decorativos sem funcionalidade.
+
+Não utilizar telas fictícias que apenas simulam operações.
+
+Não deixar funcionalidades principais incompletas.
+
+Não utilizar textos como "em breve", "implementar depois" ou placeholders para substituir recursos solicitados.
+
+Todos os jogos devem ser jogáveis.
+
+Todos os controles devem funcionar.
+
+Todas as transições devem funcionar.
+
+Todas as perguntas devem possuir respostas e explicações.
+
+Todos os resultados devem ser calculados corretamente.
+
+O progresso deve ser salvo.
+
+Os mapas devem refletir o estado real das fases.
+
+O ranking deve utilizar dados persistidos.
+
+As fases especiais devem possuir suas próprias mecânicas.
+
+O sistema deve lidar corretamente com erros de carregamento e ausência de conexão.
+
+O projeto deverá ser testado em diferentes resoluções e navegadores.
+
+Priorizar:
+- Código organizado.
+- Desempenho.
+- Responsividade.
+- Acessibilidade.
+- Segurança.
+- Facilidade de manutenção.
+- Experiência de jogo.
+- Integridade das pontuações.
+
+---
+
+# 19. RESULTADO FINAL ESPERADO
+
+Entregue uma plataforma de jogos educativos completa, com quatro áreas de conhecimento, dezenas de modalidades de jogabilidade, fases especiais, mapa de progressão, recompensas, perfil individual e ranking.
+
+A experiência deverá combinar aprendizado e entretenimento.
+
+O jogador deve sentir que está avançando em uma aventura, desbloqueando novos desafios, descobrindo jogos diferentes e evoluindo seu conhecimento.
+
+**REQUISITOS INEGOCIÁVEIS:**
+
+1. Cada área deve possuir sua própria trilha de progressão.
+2. Cada área deve possuir seu próprio Top 10.
+3. O jogador deve conseguir jogar sozinho.
+4. A pontuação e o progresso devem ser salvos.
+5. As fases devem possuir diferentes modalidades de jogabilidade.
+6. As fases especiais devem aparecer ao longo da trilha.
+7. Os cinco modelos especiais principais (Space Invaders, Pac-Mania EDU, La Rata Alada, Tetris Quiz e Mystery Quest) devem ser implementados de verdade.
+8. As outras modalidades clássicas também devem ser funcionais.
+9. As perguntas devem estar relacionadas à área e à unidade selecionadas.
+10. A dificuldade deve alterar a experiência de jogo.
+11. A plataforma deve funcionar em computadores e celulares.
+12. O resultado deve ser uma aplicação utilizável, não apenas uma demonstração visual.
+
+**DIRETRIZ FINAL DE DESENVOLVIMENTO:**
+
+Antes de finalizar, verifique cada modalidade individualmente.
+
+Teste movimentação, controles, colisões, respostas, pontuação, penalidades, condições de vitória, condições de derrota, desbloqueios e salvamento.
+
+Não reduza o escopo para facilitar a implementação.
+
+Caso uma funcionalidade seja complexa, desenvolva sua implementação corretamente em vez de substituí-la por uma versão simplificada que descaracterize a jogabilidade solicitada.
+
+Crie uma experiência educativa rica, divertida, desafiadora e visualmente envolvente, na qual o conhecimento seja parte fundamental de cada jogo.

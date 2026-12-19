@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "Avatar": {
+      "title": "Avatar",
+      "description": "Configuração visual personalizável do personagem do jogador.",
+      "type": "object",
+      "properties": {
+        "color": { "type": "string", "maxLength": 20 },
+        "bg": { "type": "string", "maxLength": 20 },
+        "skin": { "type": "string", "maxLength": 20 },
+        "hairStyle": { "type": "string", "maxLength": 32 },
+        "hairColor": { "type": "string", "maxLength": 20 },
+        "eyeStyle": { "type": "string", "maxLength": 32 },
+        "eyeColor": { "type": "string", "maxLength": 20 },
+        "mouth": { "type": "string", "maxLength": 32 },
+        "outfit": { "type": "string", "maxLength": 32 },
+        "outfitColor": { "type": "string", "maxLength": 20 },
+        "hat": { "type": "string", "maxLength": 32 },
+        "eyes": { "type": "string", "maxLength": 32 },
+        "accessory": { "type": "string", "maxLength": 32 },
+        "frame": { "type": "string", "maxLength": 32 },
+        "body": { "type": "string", "enum": ["female", "male", "neutral"] }
+      },
+      "required": [
+        "color",
+        "bg",
+        "skin",
+        "hairStyle",
+        "hairColor",
+        "eyeStyle",
+        "eyeColor",
+        "mouth",
+        "outfit",
+        "outfitColor",
+        "hat",
+        "eyes",
+        "accessory",
+        "frame",
+        "body"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Perfil público de ranking sem dados pessoais sensíveis.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "avatar": { "$ref": "#/entities/Avatar" },
+        "totalScore": { "type": "number" },
+        "totalStars": { "type": "number" },
+        "totalCompleted": { "type": "number" },
+        "scoreTecnologia": { "type": "number" },
+        "scoreGerais": { "type": "number" },
+        "scoreMatematica": { "type": "number" },
+        "scoreSaude": { "type": "number" },
+        "starsTecnologia": { "type": "number" },
+        "starsGerais": { "type": "number" },
+        "starsMatematica": { "type": "number" },
+        "starsSaude": { "type": "number" },
+        "stagesTecnologia": { "type": "number" },
+        "stagesGerais": { "type": "number" },
+        "stagesMatematica": { "type": "number" },
+        "stagesSaude": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "name",
+        "avatar",
+        "totalScore",
+        "totalStars",
+        "totalCompleted",
+        "scoreTecnologia",
+        "scoreGerais",
+        "scoreMatematica",
+        "scoreSaude",
+        "starsTecnologia",
+        "starsGerais",
+        "starsMatematica",
+        "starsSaude",
+        "stagesTecnologia",
+        "stagesGerais",
+        "stagesMatematica",
+        "stagesSaude",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Dados privados, progresso salvo e inventário de cosméticos do usuário.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "coins": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastPlayDate": { "type": "string", "maxLength": 20 },
+        "dailyXp": { "type": "number" },
+        "dailyXpDate": { "type": "string", "maxLength": 20 },
+        "dailyGoal": { "type": "number" },
+        "lastArea": { "type": "string", "enum": ["tecnologia", "conhecimentos-gerais", "matematica", "saude"] },
+        "bossesDefeated": { "type": "number" },
+        "avatar": { "$ref": "#/entities/Avatar" },
+        "unlockedCosmetics": { "type": "array" },
+        "achievements": { "type": "array" },
+        "openedChests": { "type": "array" },
+        "playedModes": { "type": "array" },
+        "stageProgress": { "type": "object" },
+        "settings": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "email",
+        "name",
+        "coins",
+        "streakDays",
+        "lastPlayDate",
+        "dailyXp",
+        "dailyXpDate",
+        "dailyGoal",
+        "lastArea",
+        "bossesDefeated",
+        "avatar",
+        "unlockedCosmetics",
+        "achievements",
+        "openedChests",
+        "playedModes",
+        "stageProgress",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Entradas públicas do ranking geral e por área sem PII."
+    },
+    "/userPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Perfil privado e progresso salvo na nuvem de cada jogador autenticado."
+    }
+  }
+}

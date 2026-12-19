@@ -1,0 +1,6 @@
+{
+  "name": "Educ-Mania",
+  "description": "Plataforma brasileira de aprendizagem gamificada com 4 áreas de conhecimento, trilhas de progressão, 12 fases especiais retrô 2D e dezenas de modalidades educativas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

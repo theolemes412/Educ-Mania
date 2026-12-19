@@ -1,0 +1,208 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function validDocId(docId) {
+      return docId is string
+        && docId.size() >= 1
+        && docId.size() <= 128
+        && docId.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+
+    function isSelf(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function boundedText(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+
+    function boundedNumber(value, minVal, maxVal) {
+      return (value is int || value is float) && value >= minVal && value <= maxVal;
+    }
+
+    function validBoundedList(items, limit) {
+      return items is list
+        && items.size() <= limit
+        && (items.size() == 0 || items[0] is string);
+    }
+
+    function validAvatarMap(av) {
+      return av is map
+        && av.keys().hasAll([
+          'color', 'bg', 'skin', 'hairStyle', 'hairColor',
+          'eyeStyle', 'eyeColor', 'mouth', 'outfit', 'outfitColor',
+          'hat', 'eyes', 'accessory', 'frame', 'body'
+        ])
+        && av.keys().hasOnly([
+          'color', 'bg', 'skin', 'hairStyle', 'hairColor',
+          'eyeStyle', 'eyeColor', 'mouth', 'outfit', 'outfitColor',
+          'hat', 'eyes', 'accessory', 'frame', 'body'
+        ])
+        && boundedText(av.color, 1, 20)
+        && boundedText(av.bg, 1, 20)
+        && boundedText(av.skin, 1, 20)
+        && boundedText(av.hairStyle, 1, 32)
+        && boundedText(av.hairColor, 1, 20)
+        && boundedText(av.eyeStyle, 1, 32)
+        && boundedText(av.eyeColor, 1, 20)
+        && boundedText(av.mouth, 1, 32)
+        && boundedText(av.outfit, 1, 32)
+        && boundedText(av.outfitColor, 1, 20)
+        && boundedText(av.hat, 1, 32)
+        && boundedText(av.eyes, 1, 32)
+        && boundedText(av.accessory, 1, 32)
+        && boundedText(av.frame, 1, 32)
+        && av.body in ['female', 'male', 'neutral'];
+    }
+
+    function validPublicScore(d) {
+      return d is map
+        && d.keys().hasAll([
+          'userId', 'name', 'avatar',
+          'totalScore', 'totalStars', 'totalCompleted',
+          'scoreTecnologia', 'scoreGerais', 'scoreMatematica', 'scoreSaude',
+          'starsTecnologia', 'starsGerais', 'starsMatematica', 'starsSaude',
+          'stagesTecnologia', 'stagesGerais', 'stagesMatematica', 'stagesSaude',
+          'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'userId', 'name', 'avatar',
+          'totalScore', 'totalStars', 'totalCompleted',
+          'scoreTecnologia', 'scoreGerais', 'scoreMatematica', 'scoreSaude',
+          'starsTecnologia', 'starsGerais', 'starsMatematica', 'starsSaude',
+          'stagesTecnologia', 'stagesGerais', 'stagesMatematica', 'stagesSaude',
+          'createdAt', 'updatedAt'
+        ])
+        && validDocId(d.userId)
+        && d.userId == request.auth.uid
+        && boundedText(d.name, 2, 40)
+        && validAvatarMap(d.avatar)
+        && boundedNumber(d.totalScore, 0, 10000000)
+        && boundedNumber(d.totalStars, 0, 10000)
+        && boundedNumber(d.totalCompleted, 0, 1000)
+        && boundedNumber(d.scoreTecnologia, 0, 5000000)
+        && boundedNumber(d.scoreGerais, 0, 5000000)
+        && boundedNumber(d.scoreMatematica, 0, 5000000)
+        && boundedNumber(d.scoreSaude, 0, 5000000)
+        && boundedNumber(d.starsTecnologia, 0, 5000)
+        && boundedNumber(d.starsGerais, 0, 5000)
+        && boundedNumber(d.starsMatematica, 0, 5000)
+        && boundedNumber(d.starsSaude, 0, 5000)
+        && boundedNumber(d.stagesTecnologia, 0, 500)
+        && boundedNumber(d.stagesGerais, 0, 500)
+        && boundedNumber(d.stagesMatematica, 0, 500)
+        && boundedNumber(d.stagesSaude, 0, 500)
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function validPrivateAccount(d) {
+      return d is map
+        && d.keys().hasAll([
+          'ownerId', 'email', 'name', 'coins', 'streakDays', 'lastPlayDate',
+          'dailyXp', 'dailyXpDate', 'dailyGoal', 'lastArea', 'bossesDefeated',
+          'avatar', 'unlockedCosmetics', 'achievements', 'openedChests',
+          'playedModes', 'stageProgress', 'settings', 'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'ownerId', 'email', 'name', 'coins', 'streakDays', 'lastPlayDate',
+          'dailyXp', 'dailyXpDate', 'dailyGoal', 'lastArea', 'bossesDefeated',
+          'avatar', 'unlockedCosmetics', 'achievements', 'openedChests',
+          'playedModes', 'stageProgress', 'settings', 'createdAt', 'updatedAt'
+        ])
+        && validDocId(d.ownerId)
+        && d.ownerId == request.auth.uid
+        && boundedText(d.email, 0, 160)
+        && boundedText(d.name, 2, 40)
+        && boundedNumber(d.coins, 0, 10000000)
+        && boundedNumber(d.streakDays, 0, 10000)
+        && boundedText(d.lastPlayDate, 0, 20)
+        && boundedNumber(d.dailyXp, 0, 1000000)
+        && boundedText(d.dailyXpDate, 0, 20)
+        && boundedNumber(d.dailyGoal, 100, 5000)
+        && d.lastArea in ['tecnologia', 'conhecimentos-gerais', 'matematica', 'saude']
+        && boundedNumber(d.bossesDefeated, 0, 10000)
+        && validAvatarMap(d.avatar)
+        && validBoundedList(d.unlockedCosmetics, 200)
+        && validBoundedList(d.achievements, 100)
+        && validBoundedList(d.openedChests, 200)
+        && validBoundedList(d.playedModes, 100)
+        && d.stageProgress is map
+        && d.stageProgress.size() <= 400
+        && d.settings is map
+        && d.settings.size() <= 20
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    match /leaderboard/{uid} {
+      allow get: if isAuthenticated() && validDocId(uid);
+      allow list: if isAuthenticated() && resource.data.totalScore >= 0;
+
+      allow create: if isEmailVerified()
+        && validDocId(uid)
+        && request.auth.uid == uid
+        && validPublicScore(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isEmailVerified()
+        && validDocId(uid)
+        && request.auth.uid == uid
+        && validPublicScore(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'avatar',
+          'totalScore', 'totalStars', 'totalCompleted',
+          'scoreTecnologia', 'scoreGerais', 'scoreMatematica', 'scoreSaude',
+          'starsTecnologia', 'starsGerais', 'starsMatematica', 'starsSaude',
+          'stagesTecnologia', 'stagesGerais', 'stagesMatematica', 'stagesSaude',
+          'updatedAt'
+        ]);
+
+      allow delete: if isSelf(uid) && validDocId(uid);
+    }
+
+    match /userPrivate/{uid} {
+      allow get: if isSelf(uid) && validDocId(uid);
+      allow list: if false;
+
+      allow create: if isEmailVerified()
+        && validDocId(uid)
+        && request.auth.uid == uid
+        && validPrivateAccount(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isEmailVerified()
+        && validDocId(uid)
+        && request.auth.uid == uid
+        && validPrivateAccount(request.resource.data)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'email', 'name', 'coins', 'streakDays', 'lastPlayDate',
+          'dailyXp', 'dailyXpDate', 'dailyGoal', 'lastArea', 'bossesDefeated',
+          'avatar', 'unlockedCosmetics', 'achievements', 'openedChests',
+          'playedModes', 'stageProgress', 'settings', 'updatedAt'
+        ]);
+
+      allow delete: if isSelf(uid) && validDocId(uid);
+    }
+  }
+}
